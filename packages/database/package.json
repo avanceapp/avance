@@ -1,15 +1,16 @@
 {
-    "name": "database",
-    "main": "./index.ts",
-    "types": "./index.ts",
-    "scripts": {
-      "db:generate": "prisma generate",
-      "db:push": "prisma db push --skip-generate"
-    },
-    "dependencies": {
-      "@prisma/client": "latest"
-    },
-    "devDependencies": {
-      "prisma": "4.8.0"
-    }
+  "name": "database",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "scripts": {
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push --skip-generate"
+  },
+  "dependencies": {
+    "@prisma/client": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "^17.0.12",
+    "prisma": "4.8.0"
   }
+}

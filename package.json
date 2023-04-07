@@ -23,6 +23,6 @@
     "cz-conventional-changelog": "3.3.0",
     "eslint-config-web": "workspace:*",
     "prettier": "latest",
-    "turbo": "latest"
+    "turbo": "^1.8.8"
   }
 }

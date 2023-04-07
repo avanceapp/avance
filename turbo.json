@@ -6,8 +6,7 @@
       "cache": false
     },
     "build": {
-      "dependsOn": ["^db:generate"],
-      "outputs": ["dist/**", ".next/**"]
+      "dependsOn": ["^db:generate"]
     },
     "db:generate": {
       "cache": false

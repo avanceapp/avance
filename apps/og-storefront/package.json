@@ -9,21 +9,30 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@clerk/nextjs": "^4.15.0",
     "@next-auth/prisma-adapter": "^1.0.5",
+    "@radix-ui/react-navigation-menu": "^1.1.2",
+    "class-variance-authority": "^0.5.1",
+    "clsx": "^1.2.1",
     "database": "workspace:*",
+    "lucide-react": "^0.130.1",
     "next": "13.2.4",
     "next-auth": "^4.18.8",
     "react": "18.2.0",
     "react-dom": "18.2.0",
-    "ui": "workspace:*"
+    "tailwind-merge": "^1.12.0",
+    "tailwindcss-animate": "^1.0.5"
   },
   "devDependencies": {
     "@babel/core": "^7.0.0",
     "@types/node": "^17.0.12",
     "@types/react": "^18.0.22",
     "@types/react-dom": "^18.0.7",
+    "autoprefixer": "^10.4.14",
     "eslint": "7.32.0",
     "eslint-config-web": "workspace:*",
+    "postcss": "^8.4.21",
+    "tailwindcss": "^3.3.1",
     "tsconfig": "workspace:*",
     "typescript": "^4.5.3"
   }

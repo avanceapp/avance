@@ -19,6 +19,7 @@ importers:
   apps/org:
     specifiers:
       '@babel/core': ^7.0.0
+      '@clerk/localizations': ^1.10.0
       '@clerk/nextjs': ^4.15.0
       '@clerk/types': ^3.34.0
       '@formatjs/intl-localematcher': ^0.2.32
@@ -38,6 +39,7 @@ importers:
       negotiator: ^0.6.3
       next: 13.2.4
       next-auth: ^4.18.8
+      next-intl: 2.13.0-beta.2
       postcss: ^8.4.21
       react: 18.2.0
       react-dom: 18.2.0
@@ -48,6 +50,7 @@ importers:
       tsconfig: workspace:*
       typescript: ^4.5.3
     dependencies:
+      '@clerk/localizations': 1.10.0_react@18.2.0
       '@clerk/nextjs': 4.15.0_ld2jel3hspngo3u5lti2kgl2sq
       '@formatjs/intl-localematcher': 0.2.32
       '@radix-ui/react-navigation-menu': 1.1.2_biqbaboplfbrettd7655fr4n2y
@@ -59,6 +62,7 @@ importers:
       negotiator: 0.6.3
       next: 13.2.4_672uxklweod7ene3nqtsh262ca
       next-auth: 4.18.8_ld2jel3hspngo3u5lti2kgl2sq
+      next-intl: 2.13.0-beta.2_next@13.2.4+react@18.2.0
       react: 18.2.0
       react-dom: 18.2.0_react@18.2.0
       svix: 0.83.1_encoding@0.1.13
@@ -356,6 +360,16 @@ packages:
       tslib: 2.4.1
     dev: false
 
+  /@clerk/localizations/1.10.0_react@18.2.0:
+    resolution: {integrity: sha512-RdRoNCOcrGInKFBSSkVbmBnv4Aft9kUgRLhgFqILd4VHoI2CAJxCppk+YrA1RRSU4Y9BUuKQsbL7V1UwfGo31w==}
+    engines: {node: '>=14'}
+    peerDependencies:
+      react: '>=16'
+    dependencies:
+      '@clerk/types': 3.34.0
+      react: 18.2.0
+    dev: false
+
   /@clerk/nextjs/4.15.0_ld2jel3hspngo3u5lti2kgl2sq:
     resolution: {integrity: sha512-fbXgnm57PEKZoPQCqX9XvMLjKasXEY3PqXvJBQzLNm38pW0R8qa/DSiVLnB4uMkm+MTkFK3FkhlaRBOHcBgHPg==}
     engines: {node: '>=14'}
@@ -472,6 +486,47 @@ packages:
       strip-json-comments: 3.1.1
     transitivePeerDependencies:
       - supports-color
+
+  /@formatjs/ecma402-abstract/1.11.4:
+    resolution: {integrity: sha512-EBikYFp2JCdIfGEb5G9dyCkTGDmC57KSHhRQOC3aYxoPWVZvfWCDjZwkGYHN7Lis/fmuWl906bnNTJifDQ3sXw==}
+    dependencies:
+      '@formatjs/intl-localematcher': 0.2.25
+      tslib: 2.4.1
+    dev: false
+
+  /@formatjs/ecma402-abstract/1.14.3:
+    resolution: {integrity: sha512-SlsbRC/RX+/zg4AApWIFNDdkLtFbkq3LNoZWXZCE/nHVKqoIJyaoQyge/I0Y38vLxowUn9KTtXgusLD91+orbg==}
+    dependencies:
+      '@formatjs/intl-localematcher': 0.2.32
+      tslib: 2.4.1
+    dev: false
+
+  /@formatjs/fast-memoize/1.2.1:
+    resolution: {integrity: sha512-Rg0e76nomkz3vF9IPlKeV+Qynok0r7YZjL6syLz4/urSg0IbjPZCB/iYUMNsYA643gh4mgrX3T7KEIFIxJBQeg==}
+    dependencies:
+      tslib: 2.4.1
+    dev: false
+
+  /@formatjs/icu-messageformat-parser/2.1.0:
+    resolution: {integrity: sha512-Qxv/lmCN6hKpBSss2uQ8IROVnta2r9jd3ymUEIjm2UyIkUCHVcbUVRGL/KS/wv7876edvsPe+hjHVJ4z8YuVaw==}
+    dependencies:
+      '@formatjs/ecma402-abstract': 1.11.4
+      '@formatjs/icu-skeleton-parser': 1.3.6
+      tslib: 2.4.1
+    dev: false
+
+  /@formatjs/icu-skeleton-parser/1.3.6:
+    resolution: {integrity: sha512-I96mOxvml/YLrwU2Txnd4klA7V8fRhb6JG/4hm3VMNmeJo1F03IpV2L3wWt7EweqNLES59SZ4d6hVOPCSf80Bg==}
+    dependencies:
+      '@formatjs/ecma402-abstract': 1.11.4
+      tslib: 2.4.1
+    dev: false
+
+  /@formatjs/intl-localematcher/0.2.25:
+    resolution: {integrity: sha512-YmLcX70BxoSopLFdLr1Ds99NdlTI2oWoLbaUW2M406lxOIPzE1KQhRz2fPUkq34xVZQaihCoU29h0KK7An3bhA==}
+    dependencies:
+      tslib: 2.4.1
+    dev: false
 
   /@formatjs/intl-localematcher/0.2.32:
     resolution: {integrity: sha512-k/MEBstff4sttohyEpXxCmC3MqbUn9VvHGlZ8fauLzkbwXmVrEeyzS+4uhrvAk9DWU9/7otYWxyDox4nT/KVLQ==}
@@ -2707,6 +2762,15 @@ packages:
       side-channel: 1.0.4
     dev: false
 
+  /intl-messageformat/9.13.0:
+    resolution: {integrity: sha512-7sGC7QnSQGa5LZP7bXLDhVDtQOeKGeBFGHF2Y8LVBwYZoQZCgWeKoPGTa5GMG8g/TzDgeXuYJQis7Ggiw2xTOw==}
+    dependencies:
+      '@formatjs/ecma402-abstract': 1.11.4
+      '@formatjs/fast-memoize': 1.2.1
+      '@formatjs/icu-messageformat-parser': 2.1.0
+      tslib: 2.4.1
+    dev: false
+
   /is-arrayish/0.2.1:
     resolution: {integrity: sha512-zz06S8t0ozoDXMG+ube26zeCTNXcKIPJZJi8hBrF4idCLms4CG9QtK7qBl1boi5ODzFpjswb5JPmHCbMpjaYzg==}
     dev: false
@@ -3152,6 +3216,21 @@ packages:
       react: 18.2.0
       react-dom: 18.2.0_react@18.2.0
       uuid: 8.3.2
+    dev: false
+
+  /next-intl/2.13.0-beta.2_next@13.2.4+react@18.2.0:
+    resolution: {integrity: sha512-CP/+7pNgsBviw0uZ3/9ZKfLZ5tccWDyLkDyI0eZaVDBkT4j8ngKtmNy/Ap2r2ndovN77c2kqWO799ZyviDsxoQ==}
+    engines: {node: '>=10'}
+    peerDependencies:
+      next: ^10.0.0 || ^11.0.0 || ^12.0.0 || ^13.0.0
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0
+    dependencies:
+      '@formatjs/intl-localematcher': 0.2.32
+      negotiator: 0.6.3
+      next: 13.2.4_672uxklweod7ene3nqtsh262ca
+      react: 18.2.0
+      server-only: 0.0.1
+      use-intl: 2.13.0-beta.2_react@18.2.0
     dev: false
 
   /next/13.2.4_672uxklweod7ene3nqtsh262ca:
@@ -3861,6 +3940,10 @@ packages:
     dependencies:
       lru-cache: 6.0.0
 
+  /server-only/0.0.1:
+    resolution: {integrity: sha512-qepMx2JxAa5jjfzxG79yPPq+8BuFToHd1hm7kI+Z4zAq1ftQiP7HcxMhDDItrbtwVeLg/cY2JnKnrcFkmiswNA==}
+    dev: false
+
   /shebang-command/1.2.0:
     resolution: {integrity: sha512-EV3L1+UQWGor21OmnvojK36mhg+TyIKDh3iFBKBohr5xeXIhNBcx8oWdgkTEEQ+BEFFYdLRuqMfd5L84N1V5Vg==}
     engines: {node: '>=0.10.0'}
@@ -4397,6 +4480,17 @@ packages:
     dependencies:
       querystringify: 2.2.0
       requires-port: 1.0.0
+    dev: false
+
+  /use-intl/2.13.0-beta.2_react@18.2.0:
+    resolution: {integrity: sha512-UPBd6tAIscKjbU38PaLcZmBOtOVNDeeXEh3i+pdI4JxVvPbR4OvRl7kMApujh00r6eCHG6k4uCj80B5cdQ7ReA==}
+    engines: {node: '>=10'}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0
+    dependencies:
+      '@formatjs/ecma402-abstract': 1.14.3
+      intl-messageformat: 9.13.0
+      react: 18.2.0
     dev: false
 
   /util-deprecate/1.0.2:

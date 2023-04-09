@@ -1,0 +1,13 @@
+{
+  "navigation": {
+    "title": "Avance",
+    "space": "Organizer",
+    "dashboard": "Dashboard",
+    "sign-in": "Login",
+    "sign-up": "Signup"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "notAnOrganization": "It looks like you're not part of an organization. <link>Let's change that first</link>."
+  }
+}

@@ -1,4 +1,6 @@
 "use client"
+
+import Link from "@/components/primitive/link"
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -6,16 +8,18 @@ import {
   NavigationMenuList,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu"
-import { siteConfig } from "@/config/site"
-import Link from "next/link"
+import { NavItem } from "@/config/site"
 
-export function MainNavigation() {
-  const { mainNav } = siteConfig
-  if (mainNav.length === 0) return null
+export interface Props {
+  links: NavItem[]
+}
+
+export function MainNavigation({ links }: Props) {
+  if (links.length === 0) return null
   return (
     <NavigationMenu>
       <NavigationMenuList>
-        {mainNav.map((link) => (
+        {links.map((link) => (
           <NavigationMenuItem key={link.title}>
             <Link href={link.href} legacyBehavior passHref>
               <NavigationMenuLink className={navigationMenuTriggerStyle()}>

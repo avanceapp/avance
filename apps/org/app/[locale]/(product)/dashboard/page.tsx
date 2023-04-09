@@ -1,20 +1,24 @@
 import RedirectToSignIn from "@/components/RedirectToSignIn"
 import { IsNotOrganization } from "@/components/control/organization"
+import Link from "@/components/ui/link"
 import { SignedIn, SignedOut } from "@clerk/nextjs/app-beta"
-import Link from "next/link"
+import { useTranslations } from "next-intl"
 
 export default function Dashboard() {
+  const t = useTranslations("dashboard")
   return (
     <>
       <SignedIn>
         <h1>Dashboard</h1>
         <IsNotOrganization>
           <p>
-            It looks like you're not part of an organization.{" "}
-            <Link className="link" href="/create-organization">
-              Let's change that first
-            </Link>
-            .
+            {t.rich("notAnOrganization", {
+              link: (chunks) => (
+                <Link className="link" href="/create-organization">
+                  {chunks}
+                </Link>
+              ),
+            })}
           </p>
         </IsNotOrganization>
       </SignedIn>

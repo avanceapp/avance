@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server"
+
 export interface NavItem {
   title: string
   href: string
@@ -6,13 +8,18 @@ export interface NavItem {
 }
 
 interface SiteConfig {
-  name: string
+  brand: string
+  space: string
   description: string
-  mainNav: NavItem[]
+  links: NavItem[]
 }
 
-export const siteConfig: SiteConfig = {
-  name: "Avance",
-  description: "A plateform for sporting events organizers and participants",
-  mainNav: [{ title: "Dashboard", href: "/dashboard" }],
+export async function getSiteConfig(): Promise<SiteConfig> {
+  const t = await getTranslations("navigation")
+  return {
+    brand: t("title"),
+    space: t("space"),
+    description: "A plateform for sporting events organizers and participants",
+    links: [{ title: t("dashboard"), href: "/dashboard" }],
+  }
 }

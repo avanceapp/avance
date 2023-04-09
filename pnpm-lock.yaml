@@ -20,6 +20,7 @@ importers:
     specifiers:
       '@babel/core': ^7.0.0
       '@clerk/nextjs': ^4.15.0
+      '@clerk/types': ^3.34.0
       '@radix-ui/react-navigation-menu': ^1.1.2
       '@types/node': ^17.0.12
       '@types/react': ^18.0.22
@@ -60,6 +61,7 @@ importers:
       tailwindcss-animate: 1.0.5_tailwindcss@3.3.1
     devDependencies:
       '@babel/core': 7.20.5
+      '@clerk/types': 3.34.0
       '@types/node': 17.0.45
       '@types/react': 18.0.26
       '@types/react-dom': 18.0.9
@@ -379,7 +381,6 @@ packages:
     engines: {node: '>=14'}
     dependencies:
       csstype: 3.1.1
-    dev: false
 
   /@commitlint/config-validator/17.1.0:
     resolution: {integrity: sha512-Q1rRRSU09ngrTgeTXHq6ePJs2KrI+axPTgkNYDWSJIuS1Op4w3J30vUfSXjwn5YEJHklK3fSqWNHmBhmTR7Vdg==}

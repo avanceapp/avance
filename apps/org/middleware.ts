@@ -1,8 +1,32 @@
 import { withClerkMiddleware } from "@clerk/nextjs/server"
-import { NextResponse } from "next/server"
+import { match } from "@formatjs/intl-localematcher"
+import Negotiator from "negotiator"
 import type { NextRequest } from "next/server"
+import { NextResponse } from "next/server"
 
-export default withClerkMiddleware((req: NextRequest) => {
+// https://beta.nextjs.org/docs/guides/internationalization#routing-overview
+let locales = ["fr", "en"]
+
+function getLocale(request: NextRequest) {
+  let headers = Object.fromEntries(request.headers)
+  let languages = new Negotiator({ headers }).languages()
+  let defaultLocale = "fr"
+
+  return match(languages, locales, defaultLocale)
+}
+
+export default withClerkMiddleware((request: NextRequest) => {
+  // Check if there is any supported locale in the pathname
+  const pathname = request.nextUrl.pathname
+  const pathnameIsMissingLocale = locales.every(
+    (locale) => !pathname.startsWith(`/${locale}/`) && pathname !== `/${locale}`
+  )
+
+  // Redirect if there is no locale
+  if (pathnameIsMissingLocale) {
+    const locale = getLocale(request)
+    return NextResponse.redirect(new URL(`/${locale}/${pathname}`, request.url))
+  }
   return NextResponse.next()
 })
 
@@ -17,6 +41,5 @@ export const config = {
      * - public folder
      */
     "/((?!static|.*\\..*|_next|favicon.ico).*)",
-    "/",
   ],
 }

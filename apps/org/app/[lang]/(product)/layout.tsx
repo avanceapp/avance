@@ -1,4 +1,4 @@
-import { SiteHeader } from "@/app/(product)/site-header"
+import { SiteHeader } from "@/app/[lang]/(product)/site-header"
 
 interface ProductLayoutProps {
   children: React.ReactNode

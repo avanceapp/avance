@@ -1,6 +1,6 @@
 "use client"
 
-import { MainNavigation } from "@/app/(product)/main-navigation"
+import { MainNavigation } from "@/app/[lang]/(product)/main-navigation"
 import { Icons } from "@/components/icons"
 import { navigationMenuTriggerStyle } from "@/components/ui/navigation-menu"
 import {

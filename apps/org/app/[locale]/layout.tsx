@@ -1,9 +1,15 @@
 import ClientProviders from "@/components/ClientProviders"
-import { inter } from "@/lib/fonts"
 import { SupportedLocales } from "@/middleware"
 import "@/styles/globals.css"
 import { enUS, frFR } from "@clerk/localizations"
 import { ClerkProvider } from "@clerk/nextjs/app-beta"
+import { Inter } from "next/font/google"
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+})
 
 interface RootLayoutProps {
   children: React.ReactNode
@@ -23,7 +29,7 @@ export default function RootLayout({
 }: RootLayoutProps) {
   return (
     <ClientProviders>
-      <html lang={locale} className={`${inter.className}`}>
+      <html lang={locale} className={`${inter.variable}`}>
         <head>
           <title>Next.js 13 with Clerk</title>
         </head>

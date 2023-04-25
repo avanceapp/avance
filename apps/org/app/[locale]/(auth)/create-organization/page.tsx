@@ -10,7 +10,7 @@ export default function CreateOrganization() {
     <>
       <SignedIn>
         <main className="flex items-center justify-center w-full h-screen">
-          <CreateOrganizationForm />
+          <CreateOrganizationForm afterCreateOrganizationUrl="/dashboard" />
         </main>
       </SignedIn>
       <SignedOut>

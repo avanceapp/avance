@@ -6,28 +6,41 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
-  url = env("DATABASE_URL")
+  provider     = "mysql"
+  url          = env("DATABASE_URL")
   relationMode = "prisma"
 }
 
 model User {
-  id         Int @id @default(autoincrement())
-  externalId String @unique
-  attributes Json
+  id            Int            @id @default(autoincrement())
+  externalId    String         @unique
+  attributes    Json
+  organizations Organization[]
+}
+
+model Organization {
+  id             String @id @unique
+  name           String
+  slug           String
+  logoUrl        String
+  createdBy      String
+  createdAt      BigInt
+  updatedAt      BigInt
+  publicMetadata Json
+  users          User[]
 }
 
 // Category -> Cycling, Running, Swimming, Triathlon, etc
 model EventCategory {
-  id         Int @id @default(autoincrement())
-  name       String
-  formats    EventFormat[]
+  id      Int           @id @default(autoincrement())
+  name    String
+  formats EventFormat[]
 }
 
 // Format -> RoadRace, TimeTrial, Criterium, Cyclocross, Track, MountainBike
 model EventFormat {
-  id         Int @id @default(autoincrement())
-  name       String @unique
+  id         Int           @id @default(autoincrement())
+  name       String        @unique
   category   EventCategory @relation(fields: [categoryId], references: [id])
   categoryId Int
   events     Event[]
@@ -36,9 +49,9 @@ model EventFormat {
 }
 
 model Event {
-  id         Int @id @default(autoincrement())
-  name String
-  format EventFormat @relation(fields: [formatId], references: [id])
+  id       Int         @id @default(autoincrement())
+  name     String
+  format   EventFormat @relation(fields: [formatId], references: [id])
   formatId Int
 
   @@index([formatId])

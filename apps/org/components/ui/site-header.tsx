@@ -1,11 +1,11 @@
 "use client"
 
+import { Icons } from "@/components/icons"
+import Link from "@/components/primitive/link"
 import {
   MainNavigation,
   Props as MainNavigationProps,
-} from "@/app/[locale]/(product)/main-navigation"
-import { Icons } from "@/components/icons"
-import Link from "@/components/primitive/link"
+} from "@/components/ui/main-navigation"
 import { navigationMenuTriggerStyle } from "@/components/ui/navigation-menu"
 import {
   OrganizationSwitcher,
@@ -35,7 +35,11 @@ export function SiteHeader({ title, space, links }: Props) {
           <SignedIn>
             <div className="flex flex-row">
               <div className="mr-4">
-                <OrganizationSwitcher hidePersonal />
+                <OrganizationSwitcher
+                  hidePersonal
+                  afterCreateOrganizationUrl="/dashboard"
+                  afterSwitchOrganizationUrl="/dashboard"
+                />
               </div>
               <UserButton afterSignOutUrl="/" />
             </div>

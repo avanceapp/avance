@@ -1,4 +1,4 @@
-import { SiteHeader } from "@/app/[locale]/(product)/site-header"
+import { SiteHeader } from "@/components/ui/site-header"
 import { getSiteConfig } from "@/config/site"
 
 interface ProductLayoutProps {

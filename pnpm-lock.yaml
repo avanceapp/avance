@@ -23,6 +23,8 @@ importers:
       '@clerk/nextjs': ^4.15.0
       '@clerk/types': ^3.34.0
       '@formatjs/intl-localematcher': ^0.2.32
+      '@hookform/resolvers': ^3.1.0
+      '@radix-ui/react-label': ^2.0.1
       '@radix-ui/react-navigation-menu': ^1.1.2
       '@types/negotiator': ^0.6.1
       '@types/node': ^17.0.12
@@ -43,16 +45,20 @@ importers:
       postcss: ^8.4.21
       react: 18.2.0
       react-dom: 18.2.0
+      react-hook-form: ^7.43.9
       svix: ^0.83.1
       tailwind-merge: ^1.12.0
       tailwindcss: ^3.3.1
       tailwindcss-animate: ^1.0.5
       tsconfig: 0.0.1
       typescript: ^4.5.3
+      zod: ^3.21.4
     dependencies:
       '@clerk/localizations': 1.10.0_react@18.2.0
       '@clerk/nextjs': 4.15.0_ld2jel3hspngo3u5lti2kgl2sq
       '@formatjs/intl-localematcher': 0.2.32
+      '@hookform/resolvers': 3.1.0_react-hook-form@7.43.9
+      '@radix-ui/react-label': 2.0.1_biqbaboplfbrettd7655fr4n2y
       '@radix-ui/react-navigation-menu': 1.1.2_biqbaboplfbrettd7655fr4n2y
       class-variance-authority: 0.5.1_typescript@4.9.4
       clsx: 1.2.1
@@ -65,9 +71,11 @@ importers:
       next-intl: 2.13.0-beta.2_next@13.2.4+react@18.2.0
       react: 18.2.0
       react-dom: 18.2.0_react@18.2.0
+      react-hook-form: 7.43.9_react@18.2.0
       svix: 0.83.1_encoding@0.1.13
       tailwind-merge: 1.12.0
       tailwindcss-animate: 1.0.5_tailwindcss@3.3.1
+      zod: 3.21.4
     devDependencies:
       '@babel/core': 7.20.5
       '@clerk/types': 3.34.0
@@ -534,6 +542,14 @@ packages:
       tslib: 2.4.1
     dev: false
 
+  /@hookform/resolvers/3.1.0_react-hook-form@7.43.9:
+    resolution: {integrity: sha512-z0A8K+Nxq+f83Whm/ajlwE6VtQlp/yPHZnXw7XWVPIGm1Vx0QV8KThU3BpbBRfAZ7/dYqCKKBNnQh85BkmBKkA==}
+    peerDependencies:
+      react-hook-form: ^7.0.0
+    dependencies:
+      react-hook-form: 7.43.9_react@18.2.0
+    dev: false
+
   /@humanwhocodes/config-array/0.5.0:
     resolution: {integrity: sha512-FagtKFz74XrTl7y6HCzQpwDfXP0yhxe9lHLD1UZxjvZIcbyRz8zTFF/yYNfSfzU414eDwZ1SrO0Qvtyf+wFMQg==}
     engines: {node: '>=10.10.0'}
@@ -896,6 +912,18 @@ packages:
       '@babel/runtime': 7.20.6
       '@radix-ui/react-use-layout-effect': 1.0.0_react@18.2.0
       react: 18.2.0
+    dev: false
+
+  /@radix-ui/react-label/2.0.1_biqbaboplfbrettd7655fr4n2y:
+    resolution: {integrity: sha512-qcfbS3B8hTYmEO44RNcXB6pegkxRsJIbdxTMu0PEX0Luv5O2DvTIwwVYxQfUwLpM88EL84QRPLOLgwUSApMsLQ==}
+    peerDependencies:
+      react: ^16.8 || ^17.0 || ^18.0
+      react-dom: ^16.8 || ^17.0 || ^18.0
+    dependencies:
+      '@babel/runtime': 7.20.6
+      '@radix-ui/react-primitive': 1.0.2_biqbaboplfbrettd7655fr4n2y
+      react: 18.2.0
+      react-dom: 18.2.0_react@18.2.0
     dev: false
 
   /@radix-ui/react-navigation-menu/1.1.2_biqbaboplfbrettd7655fr4n2y:
@@ -3737,6 +3765,15 @@ packages:
       scheduler: 0.23.0
     dev: false
 
+  /react-hook-form/7.43.9_react@18.2.0:
+    resolution: {integrity: sha512-AUDN3Pz2NSeoxQ7Hs6OhQhDr6gtF9YRuutGDwPQqhSUAHJSgGl2VeY3qN19MG0SucpjgDiuMJ4iC5T5uB+eaNQ==}
+    engines: {node: '>=12.22.0'}
+    peerDependencies:
+      react: ^16.8.0 || ^17 || ^18
+    dependencies:
+      react: 18.2.0
+    dev: false
+
   /react-is/16.13.1:
     resolution: {integrity: sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==}
     dev: false
@@ -4602,3 +4639,7 @@ packages:
     engines: {node: '>=6'}
     dev: false
     optional: true
+
+  /zod/3.21.4:
+    resolution: {integrity: sha512-m46AKbrzKVzOzs/DZgVnG5H55N1sv1M8qZU3A8RIKbs3mrACDNeIOeilDymVb2HdmP8uwshOCF4uJ8uM9rCqJw==}
+    dev: false

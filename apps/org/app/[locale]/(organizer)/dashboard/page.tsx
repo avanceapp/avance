@@ -10,7 +10,9 @@ export default function Dashboard() {
   return (
     <>
       <IsOrganization>
-        <p>Create an event to get started</p>
+        <p>
+          <Link href="/event/create">Create an event to get started</Link>
+        </p>
       </IsOrganization>
       <IsNotOrganization>
         <p>

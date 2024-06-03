@@ -1,5 +1,5 @@
 import ClientProviders from "@/components/ClientProviders"
-import { SupportedLocales } from "@/middleware"
+import { AllowedLocale } from "@/config/i18n"
 import "@/styles/globals.css"
 import { enUS, frFR } from "@clerk/localizations"
 import { ClerkProvider } from "@clerk/nextjs/app-beta"
@@ -14,7 +14,7 @@ const inter = Inter({
 interface RootLayoutProps {
   children: React.ReactNode
   params: {
-    locale: SupportedLocales
+    locale: AllowedLocale
   }
 }
 

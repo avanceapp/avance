@@ -1,4 +1,4 @@
-import { Link } from "next-intl"
+import { Link } from "@/navigation"
 
 export type Props = Parameters<typeof Link>[0]
 export default function PrimitiveLink(props: Props) {

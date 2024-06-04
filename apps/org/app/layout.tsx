@@ -34,9 +34,7 @@ export default function RootLayout({
           <title>Next.js 13 with Clerk</title>
         </head>
         <ClerkProvider localization={clerkLocalizations[locale]}>
-          <body className="min-h-screen bg-white font-sans text-slate-900 antialiased dark:bg-slate-900 dark:text-slate-50">
-            {children}
-          </body>
+          <body className="min-h-screen font-sans antialiased">{children}</body>
         </ClerkProvider>
       </html>
     </ClientProviders>

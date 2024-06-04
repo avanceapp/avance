@@ -21,13 +21,13 @@ interface Props {
 }
 export function SiteHeader({ title, space, links }: Props) {
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-b-slate-200 bg-white dark:border-b-slate-700 dark:bg-slate-900">
+    <header className="sticky top-0 z-40 w-full border-b">
       <div className="container flex h-20 items-center space-x-4 sm:justify-between sm:space-x-0">
         <div className="flex gap-4 md:gap-8">
           <Link href="/" className="hidden items-center space-x-2 md:flex">
             <Icons.emoji className="hidden text-3xl mr-1 sm:inline-block" />
             <span className="hidden font-bold sm:inline-block">{title}</span>
-            {!!space && <span className="text-slate-400">/ {space}</span>}
+            {!!space && <span className="">/ {space}</span>}
           </Link>
           <MainNavigation links={links} />
         </div>

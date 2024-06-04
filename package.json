@@ -21,9 +21,10 @@
   },
   "dependencies": {
     "@manypkg/cli": "^0.19.2",
-    "cz-conventional-changelog": "3.3.0",
+    "cz-conventional-changelog": "^3.3.0",
     "eslint-config-web": "0.0.1",
     "prettier": "latest",
-    "turbo": "^1.9.3"
+    "turbo": "^1.9.3",
+    "typescript": "^5.4.5"
   }
 }

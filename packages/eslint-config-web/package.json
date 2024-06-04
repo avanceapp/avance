@@ -11,7 +11,7 @@
     "eslint-plugin-react": "7.31.8"
   },
   "devDependencies": {
-    "typescript": "^4.5.3"
+    "typescript": "^5.4.5"
   },
   "publishConfig": {
     "access": "public"

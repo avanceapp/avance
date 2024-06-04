@@ -3,7 +3,7 @@ import {
   CreateOrganization as CreateOrganizationForm,
   SignedIn,
   SignedOut,
-} from "@clerk/nextjs/app-beta"
+} from "@clerk/nextjs"
 
 export default function CreateOrganization() {
   return (

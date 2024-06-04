@@ -1,7 +1,7 @@
 import Redirect from "@/components/control/redirect"
 import { SiteHeader } from "@/components/ui/site-header"
 import { getSiteConfig } from "@/config/site"
-import { SignedIn, SignedOut } from "@clerk/nextjs/app-beta"
+import { SignedIn, SignedOut } from "@clerk/nextjs"
 
 interface ProductLayoutProps {
   children: React.ReactNode

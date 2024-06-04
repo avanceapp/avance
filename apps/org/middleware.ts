@@ -1,6 +1,6 @@
 import { locales } from "@/config/i18n"
 import { localePrefix } from "@/navigation"
-import { withClerkMiddleware } from "@clerk/nextjs/server"
+import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server"
 import createIntlMiddleware from "next-intl/middleware"
 
 const intlMiddleware = createIntlMiddleware({
@@ -9,10 +9,14 @@ const intlMiddleware = createIntlMiddleware({
   localePrefix,
 })
 
-export default withClerkMiddleware(intlMiddleware)
+const isProtectedRoute = createRouteMatcher(["dashboard/(.*)"])
 
-// Stop Middleware running on static files and public folder
+export default clerkMiddleware((auth, req) => {
+  if (isProtectedRoute(req)) auth().protect()
+
+  return intlMiddleware(req)
+})
+
 export const config = {
-  // Match only internationalized pathnames
-  matcher: ["/", "/(fr|en)/:path*"],
+  matcher: ["/((?!.+\\.[\\w]+$|_next).*)", "/", "/(api|trpc)(.*)"],
 }

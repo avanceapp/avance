@@ -2,7 +2,7 @@ import ClientProviders from "@/components/ClientProviders"
 import { AllowedLocale } from "@/config/i18n"
 import "@/styles/globals.css"
 import { enUS, frFR } from "@clerk/localizations"
-import { ClerkProvider } from "@clerk/nextjs/app-beta"
+import { ClerkProvider } from "@clerk/nextjs"
 import { Inter } from "next/font/google"
 
 const inter = Inter({

@@ -13,7 +13,7 @@ export default async function ProductLayout({ children }: ProductLayoutProps) {
     <>
       <SignedIn>
         <SiteHeader title={brand} space={space} links={links} />
-        <div className="container">{children}</div>
+        <div className="container py-4 md:py-8">{children}</div>
       </SignedIn>
       <SignedOut>
         <Redirect to="/sign-in" />

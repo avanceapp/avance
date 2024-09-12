@@ -1,6 +1,9 @@
+import NowView from "@/app/[locale]/(organizer)/dashboard/_components/now-view"
 import RevenueView from "@/app/[locale]/(organizer)/dashboard/_components/revenue-view"
+import UpcomingView from "@/app/[locale]/(organizer)/dashboard/_components/upcoming-view"
 import EmptyPlaceholder from "@/app/[locale]/(organizer)/dashboard/empty"
 import Link from "@/components/primitive/link"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import useIsOrganization from "@/hooks/useIsOrganization"
 import { useTranslations } from "next-intl"
 
@@ -46,6 +49,26 @@ export default function Dashboard() {
       <ul>
         <h2 className="text-4xl lg:text-5xl font-bold">{t("title")}</h2>
         <RevenueView />
+        <Tabs defaultValue="now" className="w-[400px]">
+          <TabsList>
+            <TabsTrigger value="now">
+              <Link href="/dashboard/now">Now</Link>
+            </TabsTrigger>
+            <TabsTrigger value="upcoming">
+              <Link href="/dashboard/upcoming">Upcoming</Link>
+            </TabsTrigger>
+            <TabsTrigger value="past" disabled>
+              Past
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="now">
+            <NowView />
+          </TabsContent>
+          <TabsContent value="upcoming">
+            <UpcomingView />
+          </TabsContent>
+        </Tabs>
+
         {events.map((event) => (
           <li>{event.name}</li>
         ))}

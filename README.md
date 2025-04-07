@@ -3,14 +3,16 @@
 `pnpm` monorepo created with Turborepo.
 Uses Typescript, Next.js, Prisma as the base stack.
 
-### Apps and Packages
+- [Development workflow](docs/dev-workflow.md)
 
-- `org`: a Next.js app for organizers
+## Apps and Packages
+
+- `org`: organizer dashboard
 - `database`: a package for abstracting database interaction utilities
 - `eslint-config-web`: `eslint` configurations for next based apps
 - `tsconfig`: `tsconfig.json`s used throughout the monorepo
 
-### Build
+## Build
 
 To build all apps and packages, run the following command:
 
@@ -18,7 +20,7 @@ To build all apps and packages, run the following command:
 pnpm run build
 ```
 
-### Develop
+## Develop
 
 To develop all apps and packages, run the following command:
 

@@ -1,9 +1,16 @@
-import { drizzle } from 'drizzle-orm/postgres-js'
-import postgres from 'postgres'
+import { drizzle } from 'drizzle-orm/libsql'
+import { createClient } from '@libsql/client'
+import { env } from './env'
 
-const connectionString = process.env.DATABASE_URL || ""
-// Disable prefetch as it is not supported for "Transaction" pool mode
-const client = postgres(connectionString, { prepare: false })
+// Create Turso client
+const client = createClient({
+  url: env.DATABASE_URL,
+  authToken: env.DATABASE_AUTH_TOKEN,
+})
+
 const db = drizzle(client);
 
 export default db;
+
+// Export client for real-time features
+export { client };
